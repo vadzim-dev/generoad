@@ -100,6 +100,7 @@ section{padding:clamp(64px,9vw,104px) 0}
 .fact:first-child{border-left:0}
 .fact b{font-family:var(--head);font-weight:400;font-size:clamp(28px,3.2vw,40px);line-height:1;white-space:nowrap;color:var(--gold)}
 .fact span{font-size:14px;line-height:1.35;color:var(--mute);max-width:20ch}
+.fact b span{font-size:inherit;line-height:inherit;color:inherit;max-width:none}
 .flame{display:inline-block;width:20px;height:26px;margin-left:6px;vertical-align:-2px}
 .flame path{transform-origin:50% 100%;animation:flick .5s ease-in-out infinite alternate}
 .flame path:nth-child(2){animation-duration:.35s}
@@ -562,7 +563,7 @@ function onScroll(){
 }
 addEventListener("scroll", onScroll, { passive: true });
 
-const LOCK = ".hero h1,.kick,h2,h3,p,blockquote,summary,.book ul,.fact span,.fact b,.cl,.tag,.head,.card,.st,.rv,.meta,footer .wrap";
+const LOCK = ".hero h1,.kick,h2,h3,p,blockquote,summary,.book ul,.fact > span,.fact b,.cl,.tag,.head,.card,.st,.rv,.meta,footer .wrap";
 function lock(){
   const cur = S.lang, els = [...document.querySelectorAll(LOCK)], mx = new Map();
   els.forEach(e => e.style.minHeight = "");
