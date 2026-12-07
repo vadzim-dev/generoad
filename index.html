@@ -6,170 +6,206 @@
 <meta name="robots" content="noindex, nofollow">
 <title>GeneRoad - instruktor jazdy w Warszawie</title>
 <meta name="description" content="Jazdy doszkalające i jazda antyawaryjna w Warszawie. 44 lata za kierownicą, 6 lat w motorsporcie. Autor wideobooka o warszawskich skrzyżowaniach.">
-<meta name="theme-color" content="#1d2533">
+<meta name="theme-color" content="#0d0e11">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Russo+One&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#f7f6f2;
-  --card:#ffffff;
-  --ink:#16181d;
-  --mute:#5d6068;
-  --rule:#e3e1da;
-  --denim:#1d2533;
-  --denim-2:#141a25;
-  --sun:#f2b81c;
-  --wa:#1f9d55;
-  --r:16px;
+  --bg:#0d0e11;
+  --surf:#15171c;
+  --surf-2:#1c1f26;
+  --line:#272b33;
+  --text:#f3f2ee;
+  --mute:#9ba1ab;
+  --gold:#ffd21f;
+  --gold-2:#f5c400;
+  --red:#e5251b;
+  --wa:#1fa855;
+  --r:14px;
+  --head:"Russo One","Inter Tight",system-ui,sans-serif;
   --font:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-body{margin:0;font-family:var(--font);font-size:17px;line-height:1.6;color:var(--ink);background:var(--paper);overflow-x:hidden}
+body{margin:0;font-family:var(--font);font-size:17px;line-height:1.6;color:var(--text);background:var(--bg);overflow-x:hidden}
 img{max-width:100%;display:block}
 a{color:inherit}
 button{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:6px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
 .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
-h1,h2,h3{font-weight:600;line-height:1.15;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1,h2,h3{font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+h1,h2{font-family:var(--head);letter-spacing:.005em}
+h3{font-weight:700;letter-spacing:-.01em}
 p,blockquote,summary{text-wrap:pretty}
-h2{font-size:clamp(28px,4.2vw,42px)}
+h2{font-size:clamp(28px,4vw,42px)}
 .head{text-align:center;max-width:720px;margin:0 auto}
 .head p{color:var(--mute);margin:14px auto 0;max-width:58ch}
-section{padding:clamp(64px,9vw,108px) 0}
+section{padding:clamp(64px,9vw,104px) 0}
 
-.top{position:sticky;top:0;z-index:40;background:rgba(247,246,242,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid transparent;transition:border-color .2s}
-.top.on{border-color:var(--rule)}
+.chk{height:18px;background:repeating-conic-gradient(#f3f2ee 0 25%,#0d0e11 0 50%) 0 0/18px 18px;opacity:.92}
+.chk.thin{height:12px;background-size:12px 12px}
+
+.top{position:sticky;top:0;z-index:40;background:rgba(13,14,17,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.top.on{border-color:var(--line)}
 .top .wrap{display:flex;align-items:center;gap:16px;height:64px}
-.logo{text-decoration:none;font-weight:700;font-size:19px;letter-spacing:-.01em;white-space:nowrap}
-.logo span{font-style:italic;color:var(--denim)}
-.logo b{font-style:italic;font-weight:700;background:var(--sun);padding:0 5px;border-radius:4px;margin-left:2px}
-.nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
-.nav a{text-decoration:none;color:var(--mute)}
-.nav a:hover{color:var(--ink)}
-.langs{display:flex;border:1px solid var(--rule);border-radius:10px;overflow:hidden;flex:none;background:#fff}
-.langs button{border:0;background:none;padding:6px 9px;font-size:13px;font-weight:600;cursor:pointer;color:var(--mute)}
-.langs button[aria-pressed="true"]{background:var(--denim);color:#fff}
-.tcall{flex:none;text-decoration:none;font-weight:600;font-size:15px;background:var(--denim);color:#fff;padding:9px 16px;border-radius:10px;white-space:nowrap}
-.tcall:hover{background:var(--denim-2)}
+.logo{text-decoration:none;font-family:var(--head);font-size:20px;white-space:nowrap;font-style:italic;display:flex;align-items:center}
+.logo b{font-weight:400;color:#111;background:var(--gold);padding:1px 7px 0;margin-left:3px;transform:skewX(-10deg);display:inline-block}
+.nav{display:flex;gap:24px;margin-left:auto;font-size:15px}
+.nav a{text-decoration:none;color:var(--mute);position:relative;padding:4px 0;transition:color .15s}
+.nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-2px;height:2px;background:var(--gold);transition:right .2s}
+.nav a:hover{color:var(--text)}
+.nav a:hover::after{right:0}
+.langs{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
+.langs button{border:0;background:none;padding:6px 9px;font-size:13px;font-weight:700;cursor:pointer;color:var(--mute);transition:color .15s}
+.langs button:hover{color:var(--text)}
+.langs button[aria-pressed="true"]{background:var(--gold);color:#111}
+.tcall{flex:none;text-decoration:none;font-weight:700;font-size:15px;border:1px solid var(--line);padding:8px 15px;border-radius:10px;white-space:nowrap;transition:border-color .15s,color .15s}
+.tcall:hover{border-color:var(--gold);color:var(--gold)}
 @media (max-width:900px){.nav{display:none}.langs{margin-left:auto}}
 @media (max-width:560px){.tcall{display:none}}
 
-.hero{padding:clamp(36px,6vw,72px) 0 0;text-align:center}
-.hero h1{font-weight:600;line-height:1.04;white-space:nowrap;margin:0 auto;max-width:700px;font-size:48px}
+.hero{position:relative;padding:clamp(72px,11vw,140px) 0 clamp(56px,8vw,96px);text-align:center;overflow:hidden;isolation:isolate}
+.hero .bg{position:absolute;inset:0;z-index:-2}
+.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(10,11,14,.66)}
+.kick{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--gold);border:1px solid rgba(255,210,31,.35);border-radius:999px;padding:6px 14px;margin-bottom:26px;background:rgba(13,14,17,.5)}
+.kick i{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(255,210,31,.6);animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,210,31,.6)}70%{box-shadow:0 0 0 10px rgba(255,210,31,0)}100%{box-shadow:0 0 0 0 rgba(255,210,31,0)}}
+.hero h1{line-height:1.02;white-space:nowrap;margin:0 auto;max-width:760px;font-size:48px;font-style:italic}
 .hero h1 .ln{display:block;width:max-content;max-width:100%;margin:0 auto}
-.hero h1 .ln + .ln{color:var(--denim)}
-.hero .sub{font-size:clamp(17px,1.7vw,20px);color:var(--mute);max-width:56ch;margin:22px auto 30px}
+.hero h1 .ln + .ln{color:var(--gold)}
+.hero .sub{font-size:clamp(17px,1.7vw,20px);color:#c9ccd2;max-width:56ch;margin:24px auto 32px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:12px;font-weight:600;text-decoration:none;border:0;cursor:pointer;transition:background .15s}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:12px;font-weight:700;text-decoration:none;border:1px solid transparent;cursor:pointer;overflow:hidden;transition:transform .15s,background .15s,border-color .15s,color .15s}
 .btn svg{width:20px;height:20px;flex:none}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.b-gold{background:var(--gold);color:#111}
+.b-gold:hover{background:var(--gold-2)}
+.b-gold::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:rgba(255,255,255,.45);transform:skewX(-20deg);transition:left .45s}
+.b-gold:hover::after{left:130%}
 .b-wa{background:var(--wa);color:#fff}
-.b-wa:hover{background:#178547}
-.b-dark{background:var(--denim);color:#fff}
-.b-dark:hover{background:var(--denim-2)}
-.b-ghost{background:#fff;border:1px solid var(--rule)}
-.b-ghost:hover{border-color:var(--mute)}
+.b-wa:hover{background:#18914a}
+.b-ghost{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.22);color:var(--text)}
+.b-ghost:hover{border-color:var(--gold);color:var(--gold)}
 @media (max-width:560px){.cta .btn{flex:1 1 100%}}
-.shot{position:relative;margin-top:clamp(36px,5vw,56px);border-radius:22px;overflow:hidden;aspect-ratio:16/7.5;background:#dcdad3}
-.shot img{width:100%;height:100%;object-fit:cover;object-position:50% 38%}
-.shot .badge{position:absolute;left:16px;bottom:16px;background:#fff;border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.3;text-align:left;box-shadow:0 8px 24px rgba(20,26,37,.18)}
-.badge b{font-size:24px;font-weight:700}
-.stars{color:#e3a400;letter-spacing:1px;white-space:nowrap}
-@media (max-width:760px){.shot{aspect-ratio:4/3.2}.shot img{object-position:42% 40%}}
+.rate{display:inline-flex;align-items:center;gap:10px;margin-top:30px;font-size:15px;color:#c9ccd2}
+.rate b{font-family:var(--head);font-weight:400;font-size:22px;color:var(--text)}
+.stars{color:var(--gold);letter-spacing:1px;white-space:nowrap}
 
-.facts{padding:clamp(40px,5vw,56px) 0 0}
-.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--denim);color:#fff;border-radius:var(--r)}
-.fact{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;min-height:118px;padding:22px 12px;border-left:1px solid rgba(255,255,255,.12)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.facts{padding:0;background:var(--surf);border-bottom:1px solid var(--line)}
+.fact{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;min-height:128px;padding:24px 12px;border-left:1px solid var(--line)}
 .fact:first-child{border-left:0}
-.fact b{font-size:clamp(24px,2.8vw,34px);font-weight:700;line-height:1.05;white-space:nowrap}
-.fact span{font-size:14px;line-height:1.35;color:#b8c2d3;max-width:20ch}
+.fact b{font-family:var(--head);font-weight:400;font-size:clamp(28px,3.2vw,40px);line-height:1;white-space:nowrap;color:var(--gold)}
+.fact span{font-size:14px;line-height:1.35;color:var(--mute);max-width:20ch}
+.flame{display:inline-block;width:20px;height:26px;margin-left:6px;vertical-align:-2px}
+.flame path{transform-origin:50% 100%;animation:flick .5s ease-in-out infinite alternate}
+.flame path:nth-child(2){animation-duration:.35s}
+@keyframes flick{from{transform:scaleY(.82) scaleX(1.05)}to{transform:scaleY(1.08) scaleX(.94)}}
 @media (max-width:760px){
   .facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .fact{min-height:108px;padding:18px 8px}
+  .fact{min-height:112px;padding:18px 8px}
   .fact:nth-child(3){border-left:0}
-  .fact:nth-child(n+3){border-top:1px solid rgba(255,255,255,.12)}
-  .fact b{font-size:24px}
+  .fact:nth-child(n+3){border-top:1px solid var(--line)}
+  .fact b{font-size:28px}
   .fact span{font-size:13px}
 }
 
 .grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:44px}
-.card{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:26px;display:grid;grid-template-columns:44px 1fr;column-gap:16px;align-items:start}
-.card .ic{width:44px;height:44px;border-radius:12px;background:var(--paper);display:grid;place-items:center;color:var(--denim)}
+.card{position:relative;background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:26px;display:grid;grid-template-columns:46px 1fr;column-gap:16px;align-items:start;overflow:hidden;transition:transform .2s,border-color .2s}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold);transform:scaleY(0);transform-origin:top;transition:transform .25s}
+.card:hover{transform:translateY(-3px);border-color:#3a3f49}
+.card:hover::before{transform:scaleY(1)}
+.card .ic{width:46px;height:46px;border-radius:12px;background:var(--surf-2);display:grid;place-items:center;color:var(--gold)}
 .card .ic svg{width:24px;height:24px}
-.card h3{font-size:19px;margin:8px 0 8px}
+.card h3{font-size:19px;margin:9px 0 8px}
 .card p{grid-column:2;margin:0;color:var(--mute);font-size:16px}
 @media (max-width:760px){.grid4{grid-template-columns:1fr}.card{padding:22px}}
 
-.about{background:#fff;border-block:1px solid var(--rule)}
+.band{position:relative;padding:clamp(88px,12vw,150px) 0;text-align:center;overflow:hidden;isolation:isolate}
+.band .bg{position:absolute;inset:0;z-index:-2}
+.band .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.band::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(10,11,14,.62)}
+.band h2{max-width:22ch;margin:0 auto;font-style:italic}
+.band h2 em{font-style:inherit;color:var(--gold)}
+.band p{color:#c9ccd2;max-width:52ch;margin:18px auto 0}
+
+.about{background:var(--surf);border-block:1px solid var(--line)}
 .about .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,64px);align-items:center}
-.about .pic{border-radius:20px;overflow:hidden;aspect-ratio:1/1;background:#dcdad3}
-.about .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.about .pic{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:1/1;background:var(--surf-2)}
+.about .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:transform .6s}
+.about .pic:hover img{transform:scale(1.03)}
+.about .pic::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:repeating-conic-gradient(#f3f2ee 0 25%,#0d0e11 0 50%) 0 0/12px 12px}
 .about h2{margin-bottom:18px}
 .about p{margin:0 0 14px;color:var(--mute)}
-.about p:last-of-type{margin-bottom:0}
-.about .sign{margin-top:20px;font-weight:600;color:var(--ink)}
+.about .sign{margin-top:20px;font-weight:700;color:var(--gold)}
 @media (max-width:860px){.about .wrap{grid-template-columns:1fr}.about .pic{aspect-ratio:4/3.4;max-width:560px;width:100%;margin:0 auto}.about .txt{text-align:center}}
 
 .book .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,64px);align-items:center}
-.book .pic{border-radius:20px;overflow:hidden;aspect-ratio:3/2;background:#dcdad3}
-.book .pic img{width:100%;height:100%;object-fit:cover}
-.book .tag{display:inline-block;font-size:14px;font-weight:600;color:var(--denim);background:#fff;border:1px solid var(--rule);border-radius:999px;padding:4px 12px;margin-bottom:16px}
+.book .pic{border-radius:18px;overflow:hidden;aspect-ratio:3/2;background:var(--surf-2);border:1px solid var(--line)}
+.book .pic img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.book .pic:hover img{transform:scale(1.03)}
+.book .tag{display:inline-block;font-size:14px;font-weight:700;color:#111;background:var(--gold);border-radius:6px;padding:3px 10px;margin-bottom:16px;transform:skewX(-8deg)}
 .book h2{margin-bottom:16px}
 .book p{margin:0 0 22px;color:var(--mute)}
 .book ul{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:10px;text-align:left}
-.book li{position:relative;padding-left:26px}
-.book li::before{content:"";position:absolute;left:0;top:9px;width:12px;height:12px;border-radius:3px;background:var(--sun)}
+.book li{position:relative;padding-left:28px}
+.book li::before{content:"";position:absolute;left:0;top:8px;width:14px;height:14px;background:repeating-conic-gradient(var(--gold) 0 25%,transparent 0 50%) 0 0/7px 7px}
 .book .cta{justify-content:flex-start}
 @media (max-width:860px){.book .wrap{grid-template-columns:1fr}.book .pic{order:-1}.book .txt{text-align:center}.book ul{display:inline-grid;max-width:100%}.book .cta{justify-content:center}}
 
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:44px;counter-reset:s}
-.st{background:#fff;border:1px solid var(--rule);border-radius:var(--r);padding:24px;text-align:center}
-.st .n{width:42px;height:42px;border-radius:50%;background:var(--denim);color:#fff;display:grid;place-items:center;font-weight:700;margin:0 auto 14px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:44px}
+.st{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:26px 22px;text-align:center;transition:transform .2s,border-color .2s}
+.st:hover{transform:translateY(-3px);border-color:var(--gold)}
+.st .n{font-family:var(--head);font-style:italic;font-size:30px;color:var(--gold);margin-bottom:10px;line-height:1}
 .st h3{font-size:18px;margin:0 0 8px}
 .st p{margin:0;color:var(--mute);font-size:15.5px}
 @media (max-width:980px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.steps{grid-template-columns:1fr}}
 
-.revs{background:#fff;border-block:1px solid var(--rule)}
+.revs{background:var(--surf);border-block:1px solid var(--line)}
 .rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px}
-.rv{background:var(--paper);border-radius:var(--r);padding:24px;margin:0;display:flex;flex-direction:column}
-.rv blockquote{margin:12px 0 18px;font-size:16.5px;flex:1}
+.rv{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:24px;margin:0;display:flex;flex-direction:column;transition:border-color .2s}
+.rv:hover{border-color:#3a3f49}
+.rv blockquote{margin:12px 0 18px;font-size:16.5px;flex:1;color:#dcdde0}
 .rv figcaption{font-size:14px;color:var(--mute)}
-.rv figcaption b{color:var(--ink);font-weight:600}
+.rv figcaption b{color:var(--text);font-weight:700}
 .gl{text-align:center;margin-top:28px}
 @media (max-width:980px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.rgrid{grid-template-columns:1fr}}
 
-.faq-list{margin:36px auto 0;max-width:800px;border-top:1px solid var(--rule)}
-.faq-list details{border-bottom:1px solid var(--rule)}
-.faq-list summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-weight:600;font-size:17.5px;position:relative}
+.faq-list{margin:36px auto 0;max-width:800px;border-top:1px solid var(--line)}
+.faq-list details{border-bottom:1px solid var(--line)}
+.faq-list summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-weight:700;font-size:17.5px;position:relative;transition:color .15s}
+.faq-list summary:hover{color:var(--gold)}
 .faq-list summary::-webkit-details-marker{display:none}
-.faq-list summary::after{content:"";position:absolute;right:6px;top:50%;width:11px;height:11px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+.faq-list summary::after{content:"";position:absolute;right:6px;top:50%;width:11px;height:11px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
 .faq-list details[open] summary::after{transform:translateY(-30%) rotate(225deg)}
 .faq-list details p{margin:0 0 20px;color:var(--mute)}
 
-.contact{background:var(--denim);color:#fff;text-align:center}
-.contact .head p{color:#b8c2d3}
+.contact{text-align:center;background:var(--surf)}
 .clist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px}
-.cl{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:22px 12px;text-decoration:none;transition:background .15s}
-.cl:hover{background:rgba(255,255,255,.12)}
-.cl svg{width:26px;height:26px}
-.cl b{font-weight:600}
-.cl span{font-size:14px;color:#b8c2d3}
-.meta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 32px;margin-top:32px;color:#b8c2d3;font-size:15px}
-.meta b{color:#fff;font-weight:600}
+.cl{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:24px 12px;text-decoration:none;transition:transform .2s,border-color .2s}
+.cl:hover{transform:translateY(-3px);border-color:var(--gold)}
+.cl svg{width:26px;height:26px;color:var(--gold)}
+.cl b{font-weight:700}
+.cl span{font-size:14px;color:var(--mute)}
+.meta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 32px;margin-top:32px;color:var(--mute);font-size:15px}
+.meta b{color:var(--text);font-weight:700}
 @media (max-width:860px){.clist{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-footer{background:var(--denim-2);color:#8f9bb0;font-size:14px;padding:26px 0 110px}
+footer{background:#08090b;color:#7d838d;font-size:14px;padding:26px 0 110px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 @media (min-width:761px){footer{padding-bottom:26px}}
 
-.dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;display:none;grid-template-columns:1fr 1fr;gap:8px;padding:8px;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(13,20,32,.25);transform:translateY(140%);transition:transform .25s}
+.dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;display:none;grid-template-columns:1fr 1fr;gap:8px;padding:8px;background:rgba(21,23,28,.96);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.45);transform:translateY(140%);transition:transform .25s}
 .dock.on{transform:none}
 .dock .btn{min-height:48px;padding:0 12px;font-size:15.5px}
+.dock .btn:hover{transform:none}
 @media (max-width:760px){.dock{display:grid}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -195,24 +231,24 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 <main>
 <section class="hero">
+  <div class="bg"><img src="https://images.unsplash.com/photo-1696798667283-813eb8353b7f?auto=format&fit=crop&w=1800&q=80" srcset="https://images.unsplash.com/photo-1696798667283-813eb8353b7f?auto=format&fit=crop&w=900&q=80 900w, https://images.unsplash.com/photo-1696798667283-813eb8353b7f?auto=format&fit=crop&w=1800&q=80 1800w, https://images.unsplash.com/photo-1696798667283-813eb8353b7f?auto=format&fit=crop&w=2600&q=80 2600w" sizes="100vw" alt="" fetchpriority="high"></div>
   <div class="wrap">
+    <div class="kick"><i></i><span data-i="kk">Instruktor jazdy w Warszawie</span></div>
     <h1 data-i="h1"><span class="ln">Pewnie i bezpiecznie</span><span class="ln">na ulicach Warszawy</span></h1>
     <p class="sub" data-i="hsub">Jazdy doszkalające dla kierowców z prawem jazdy. Jazda defensywna i antyawaryjna, trudne skrzyżowania i ronda. Uczę na aucie z automatyczną skrzynią.</p>
     <div class="cta">
-      <a class="btn b-wa" href="https://wa.me/48731155762" data-wa target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg><span data-i="bwa">Napisz na WhatsApp</span></a>
+      <a class="btn b-gold" href="https://wa.me/48731155762" data-wa target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg><span data-i="bwa">Napisz na WhatsApp</span></a>
       <a class="btn b-ghost" href="tel:+48731155762"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span data-i="bcall">Zadzwoń</span></a>
     </div>
-    <div class="shot">
-      <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9ROgMd5-iF0hXxxKQJ0PB5OvTcy92qrEuRsX7KGIUWR_zWbVESlNAFzD0d7D67uet7xxtBlHS31vxx_LAe_CbpuBfePVc0DOuSYuCO6ih4zX1Vb_lrcSz2xueK_Gh8E5K7hxMSdg5g_Fs-F=w1800-k-no" srcset="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9ROgMd5-iF0hXxxKQJ0PB5OvTcy92qrEuRsX7KGIUWR_zWbVESlNAFzD0d7D67uet7xxtBlHS31vxx_LAe_CbpuBfePVc0DOuSYuCO6ih4zX1Vb_lrcSz2xueK_Gh8E5K7hxMSdg5g_Fs-F=w900-k-no 900w, https://lh3.googleusercontent.com/gps-cs-s/ANWiy9ROgMd5-iF0hXxxKQJ0PB5OvTcy92qrEuRsX7KGIUWR_zWbVESlNAFzD0d7D67uet7xxtBlHS31vxx_LAe_CbpuBfePVc0DOuSYuCO6ih4zX1Vb_lrcSz2xueK_Gh8E5K7hxMSdg5g_Fs-F=w1800-k-no 1800w, https://lh3.googleusercontent.com/gps-cs-s/ANWiy9ROgMd5-iF0hXxxKQJ0PB5OvTcy92qrEuRsX7KGIUWR_zWbVESlNAFzD0d7D67uet7xxtBlHS31vxx_LAe_CbpuBfePVc0DOuSYuCO6ih4zX1Vb_lrcSz2xueK_Gh8E5K7hxMSdg5g_Fs-F=w2600-k-no 2600w" sizes="(max-width:1160px) 100vw, 1120px" alt="Instruktor GeneRoad przy samochodzie" width="1800" height="1013" fetchpriority="high">
-      <div class="badge"><b>5.0</b><div><span class="stars">★★★★★</span><br><span data-i="gbadge">9 opinii w Google</span></div></div>
-    </div>
+    <div class="rate"><b>5.0</b><span class="stars">★★★★★</span><span data-i="gbadge">9 opinii w Google</span></div>
   </div>
 </section>
+<div class="chk"></div>
 
 <section class="facts" aria-label="Fakty">
   <div class="wrap">
-    <div class="fact"><b>44</b><span data-i="f1">lata za kierownicą</span></div>
-    <div class="fact"><b>6</b><span data-i="f2">lat w motorsporcie</span></div>
+    <div class="fact"><b data-count="44">44</b><span data-i="f1">lata za kierownicą</span></div>
+    <div class="fact"><b><span data-count="6">6</span><svg class="flame" viewBox="0 0 20 26" aria-hidden="true"><path d="M10 1C12 7 18 9 18 16a8 8 0 0 1-16 0c0-4 2-6 4-8 0 3 1 5 3 5-1-4 0-8 1-12Z" fill="#e5251b"/><path d="M10 11c1 3 4 4 4 8a4 4 0 0 1-8 0c0-2 1-3 2-4 0 1 1 2 2 2-1-2 0-4 0-6Z" fill="#ffd21f"/></svg></b><span data-i="f2">lat w motorsporcie</span></div>
     <div class="fact"><b>5.0</b><span data-i="f3">ocena w Google</span></div>
     <div class="fact"><b data-i="f4b">Automat</b><span data-i="f4">skrzynia automatyczna</span></div>
   </div>
@@ -230,6 +266,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3 data-i="c3h">Powrót po przerwie</h3><p data-i="c3p">Prawo jazdy masz od lat, ale nie jeździsz. Przypominamy przepisy i odbudowujemy pewność krok po kroku.</p></div>
       <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/><circle cx="12" cy="12" r="9"/></svg></div><h3 data-i="c4h">Adaptacja w Polsce</h3><p data-i="c4p">Po szkole jazdy albo po przeprowadzce. Polskie przepisy, tramwaje, buspasy i szybkie trasy bez paniki.</p></div>
     </div>
+  </div>
+</section>
+
+<section class="band" id="tor">
+  <div class="bg"><img src="https://images.unsplash.com/photo-1617374835295-a35c245bd72f?auto=format&fit=crop&w=1800&q=80" srcset="https://images.unsplash.com/photo-1617374835295-a35c245bd72f?auto=format&fit=crop&w=900&q=80 900w, https://images.unsplash.com/photo-1617374835295-a35c245bd72f?auto=format&fit=crop&w=1800&q=80 1800w" sizes="100vw" alt="" loading="lazy"></div>
+  <div class="wrap">
+    <h2 data-i="bdh">6 lat na torze. Teraz uczę, jak <em>unikać wypadków</em> w mieście.</h2>
+    <p data-i="bdp">Na wyścigach liczy się pełna kontrola nad autem. Tę wiedzę przenoszę na zwykłe ulice: przewidywanie, dystans i spokojna reakcja.</p>
   </div>
 </section>
 
@@ -257,7 +301,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
         <li data-i="b3">Można oglądać przed jazdą i po niej</li>
       </ul>
       <div class="cta">
-        <a class="btn b-dark" href="https://wa.me/48731155762" data-wa-book target="_blank" rel="noopener"><span data-i="bbtn">Zapytaj o wideobook</span></a>
+        <a class="btn b-gold" href="https://wa.me/48731155762" data-wa-book target="_blank" rel="noopener"><span data-i="bbtn">Zapytaj o wideobook</span></a>
         <a class="btn b-ghost" href="https://youtube.com/@generoad.warsaw" target="_blank" rel="noopener"><span>YouTube</span></a>
       </div>
     </div>
@@ -271,10 +315,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <h2 data-i="sh">Jak wyglądają zajęcia</h2>
     </div>
     <div class="steps">
-      <div class="st"><div class="n">1</div><h3 data-i="s1h">Piszesz lub dzwonisz</h3><p data-i="s1p">Mówisz, ile jeździsz i co sprawia Ci trudność.</p></div>
-      <div class="st"><div class="n">2</div><h3 data-i="s2h">Ustalamy plan</h3><p data-i="s2p">Dobieram trasy i tematy pod Twój poziom.</p></div>
-      <div class="st"><div class="n">3</div><h3 data-i="s3h">Teoria i praktyka</h3><p data-i="s3p">Lekcja trwa zwykle 1-1,5 godziny w realnym ruchu.</p></div>
-      <div class="st"><div class="n">4</div><h3 data-i="s4h">Jeździsz sam, pewnie</h3><p data-i="s4p">Bez stresu na rondach, skrzyżowaniach i trasach.</p></div>
+      <div class="st"><div class="n">P1</div><h3 data-i="s1h">Piszesz lub dzwonisz</h3><p data-i="s1p">Mówisz, ile jeździsz i co sprawia Ci trudność.</p></div>
+      <div class="st"><div class="n">P2</div><h3 data-i="s2h">Ustalamy plan</h3><p data-i="s2p">Dobieram trasy i tematy pod Twój poziom.</p></div>
+      <div class="st"><div class="n">P3</div><h3 data-i="s3h">Teoria i praktyka</h3><p data-i="s3p">Lekcja trwa zwykle 1-1,5 godziny w realnym ruchu.</p></div>
+      <div class="st"><div class="n">P4</div><h3 data-i="s4h">Jeździsz sam, pewnie</h3><p data-i="s4p">Bez stresu na rondach, skrzyżowaniach i trasach.</p></div>
     </div>
   </div>
 </section>
@@ -311,6 +355,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   </div>
 </section>
 
+<div class="chk thin"></div>
 <section class="contact" id="kontakt">
   <div class="wrap">
     <div class="head">
@@ -333,7 +378,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 </footer>
 
 <div class="dock" id="dock">
-  <a class="btn b-dark" href="tel:+48731155762"><span data-i="bcall">Zadzwoń</span></a>
+  <a class="btn b-ghost" href="tel:+48731155762"><span data-i="bcall">Zadzwoń</span></a>
   <a class="btn b-wa" href="https://wa.me/48731155762" data-wa target="_blank" rel="noopener"><span>WhatsApp</span></a>
 </div>
 
@@ -342,6 +387,7 @@ const L2 = (a, b) => `<span class="ln">${a}</span><span class="ln">${b}</span>`;
 const T = {
   pl: {},
   ru: {
+    kk:"Инструктор по вождению в Варшаве", bdh:"6 лет на треке. Теперь учу, как <em>избегать аварий</em> в городе.", bdp:"В гонках важен полный контроль над машиной. Этот опыт переношу на обычные улицы: предвидеть, держать дистанцию и спокойно реагировать.",
     n1:"Чему учу", n2:"Видеокнига", n3:"Отзывы", n4:"Контакты",
     h1:L2("Уверенно и безопасно", "по улицам Варшавы"),
     hsub:"Дополнительные занятия для водителей с правами. Защитное и контраварийное вождение, сложные перекрёстки и кольца. Учу на машине с автоматической коробкой.",
@@ -381,6 +427,7 @@ const T = {
     kc:"Телефон", kw:"Быстрее всего", mh:"Варшава", mt:"Пн-Пт 9:00-17:00", ft:"Инструктор по вождению · Варшава"
   },
   ua: {
+    kk:"Інструктор з водіння у Варшаві", bdh:"6 років на треку. Тепер навчаю, як <em>уникати аварій</em> у місті.", bdp:"У гонках головне повний контроль над машиною. Цей досвід переношу на звичайні вулиці: передбачати, тримати дистанцію і спокійно реагувати.",
     n1:"Чого навчаю", n2:"Відеокнига", n3:"Відгуки", n4:"Контакти",
     h1:L2("Впевнено і безпечно", "вулицями Варшави"),
     hsub:"Додаткові заняття для водіїв з правами. Захисне і протиаварійне водіння, складні перехрестя і кільця. Навчаю на машині з автоматичною коробкою.",
@@ -420,6 +467,7 @@ const T = {
     kc:"Телефон", kw:"Найшвидше", mh:"Варшава", mt:"Пн-Пт 9:00-17:00", ft:"Інструктор з водіння · Варшава"
   },
   en: {
+    kk:"Driving instructor in Warsaw", bdh:"6 years on the track. Now I teach you to <em>avoid accidents</em> in the city.", bdp:"Racing is about full control of the car. I bring that to everyday streets: seeing danger early, keeping distance and reacting calmly.",
     n1:"What I teach", n2:"Video book", n3:"Reviews", n4:"Contact",
     h1:L2("Drive safe and sure", "on Warsaw streets"),
     hsub:"Refresher lessons for licensed drivers. Defensive and accident-avoidance driving, tricky junctions and roundabouts. I teach in an automatic car.",
@@ -514,7 +562,7 @@ function onScroll(){
 }
 addEventListener("scroll", onScroll, { passive: true });
 
-const LOCK = ".hero h1,h2,h3,p,blockquote,summary,.book ul,.fact span,.fact b,.cl,.tag,.head,.card,.st,.rv,.meta,footer .wrap";
+const LOCK = ".hero h1,.kick,h2,h3,p,blockquote,summary,.book ul,.fact span,.fact b,.cl,.tag,.head,.card,.st,.rv,.meta,footer .wrap";
 function lock(){
   const cur = S.lang, els = [...document.querySelectorAll(LOCK)], mx = new Map();
   els.forEach(e => e.style.minHeight = "");
@@ -532,6 +580,17 @@ lock();
 if (document.fonts) document.fonts.ready.then(lock);
 let lockT, lastW = innerWidth;
 addEventListener("resize", () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(lockT); lockT = setTimeout(lock, 150); });
+const counters = document.querySelectorAll("[data-count]");
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target);
+    const el = e.target, end = +el.dataset.count, t0 = performance.now();
+    const step = t => { const k = Math.min(1, (t - t0) / 900); el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }), { threshold: .6 });
+  counters.forEach(c => io.observe(c));
+}
 onScroll();
 </script>
 </body>
